@@ -1,0 +1,94 @@
+/* 1. Police League Spartan depuis Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700;800&display=swap');
+/* 2. Police DM Sans (substitut temporaire pour Codec Pro — commercial Fontspring) */
+/* TODO: remplacer DM Sans par Codec Pro (fichiers dans public/fonts/) quand disponibles */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
+
+/* 3. Import Tailwind v4 (remplace @tailwind base/components/utilities de v3) */
+@import "tailwindcss";
+
+/* 4. Tokens Amanii */
+@theme {
+  /* ── Couleurs — Palette principale ── */
+  --color-brand-primary:    #ab1d79;
+  --color-brand-secondary:  #c4278e;
+  --color-brand-dark:       #781256;
+  --color-brand-accent:     #d44ba0;
+  --color-brand-lavender:   #f4d0e8;
+
+  /* ── Surfaces ── */
+  --color-surface-base:     #ffffff;
+  --color-surface-soft:     #fdf5fa;
+  --color-surface-lavender: #fde8f5;
+
+  /* ── Textes ── */
+  --color-text-primary:     #1a0818;
+  --color-text-secondary:   #6b1850;
+  --color-text-hint:        #aa6688;
+  --color-text-on-primary:  #ffffff;
+
+  /* ── Sémantiques ── */
+  --color-success:          #2d9b6b;
+  --color-success-light:    #e8f7f2;
+  --color-warning:          #e8930a;
+  --color-warning-light:    #fef5e4;
+  --color-error:            #c0392b;
+  --color-error-light:      #fdecea;
+
+  /* ── Bordures ── */
+  --color-border:           #f0dce9;
+  --color-border-strong:    #cc88aa;
+
+  /* ── Statuts de téléconseil ── */
+  --color-status-todo:      #aa6688;
+  --color-status-assigned:  #ab1d79;
+  --color-status-confirmed: #2d9b6b;
+  --color-status-done:      #2d9b6b;
+  --color-status-failed:    #aa6688;
+  --color-status-cancelled: #aa6688;
+  --color-status-no-answer: #e8930a;
+
+  /* ── Typographie — Familles ── */
+  --font-display: "League Spartan", sans-serif;
+  --font-body:    "Codec Pro", "DM Sans", sans-serif;
+
+  /* ── Typographie — Échelle ── */
+  --text-scale-xs:   0.6875rem;
+  --text-scale-sm:   0.8125rem;
+  --text-scale-base: 0.9375rem;
+  --text-scale-md:   1.0625rem;
+  --text-scale-lg:   1.25rem;
+  --text-scale-xl:   1.5rem;
+  --text-scale-2xl:  1.875rem;
+  --text-scale-3xl:  2.25rem;
+
+  /* ── Border radius ── */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+
+  /* ── Ombres d'élévation ── */
+  --shadow-level-1: 0 1px 4px rgba(171,29,121,0.08);
+  --shadow-level-2: 0 8px 24px rgba(171,29,121,0.16);
+
+  /* ── Overlay ── */
+  --color-overlay: rgba(26,8,24,0.5);
+}
+
+/* ── Animation shimmer (Skeleton, UX-DR12) ── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-lavender) 25%,
+    var(--color-surface-soft)     50%,
+    var(--color-surface-lavender) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}

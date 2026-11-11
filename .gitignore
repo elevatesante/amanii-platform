@@ -1,0 +1,61 @@
+# ============================================================
+# AMANII — .gitignore
+# ============================================================
+
+# Secrets Supabase — JAMAIS dans Git
+docker/.env
+docker/.env.local
+
+# Variables d'environnement locales
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Node.js / frontend (Story 1.3)
+node_modules/
+dist/
+build/
+.cache/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Claude Code — permissions locales (peuvent contenir des secrets en clair)
+.claude/settings.local.json
+
+# Tests / couverture
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# OS
+Thumbs.db
+
+# Fichiers de verrouillage Office (Word/Excel/PowerPoint ouverts)
+~$*
+
+# Supabase CLI (local dev — Story 1.2+)
+supabase/.temp/
+supabase/seed.sql
+
+# Fichiers de backup sed (créés par generate-keys.sh et add-new-auth-keys.sh)
+docker/utils/*.old
+docker/docker-compose.yml.old
+docker/.env.old
+.vercel
+.env*
+
+# Scratch de simulation du bot WhatsApp (api/whatsapp/test-conversation.ts)
+.botsim-tmp/
